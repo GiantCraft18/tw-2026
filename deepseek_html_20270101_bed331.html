@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мои любимые стримеры · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --bg2:#12121a;
+    --card:#16161f;
+    --card-hover:#1d1d2b;
+    --purple:#9146ff;
+    --purple2:#a970ff;
+    --pink:#ff3d81;
+    --cyan:#00e5ff;
+    --text:#f2f2f7;
+    --muted:#8a8a9e;
+    --border:rgba(145,70,255,.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before,body::after{
+    content:'';
+    position:fixed;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.35;
+    z-index:0;
+    pointer-events:none;
+  }
+  body::before{
+    width:600px;height:600px;
+    background:var(--purple);
+    top:-200px;left:-150px;
+    animation:float1 18s ease-in-out infinite;
+  }
+  body::after{
+    width:500px;height:500px;
+    background:var(--pink);
+    bottom:-200px;right:-150px;
+    animation:float2 22s ease-in-out infinite;
+  }
+  @keyframes float1{
+    0%,100%{transform:translate(0,0)}
+    50%{transform:translate(80px,60px)}
+  }
+  @keyframes float2{
+    0%,100%{transform:translate(0,0)}
+    50%{transform:translate(-70px,-50px)}
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 24px}
+
+  header{padding:64px 0 40px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 18px;
+    background:rgba(145,70,255,.15);
+    border:1px solid var(--border);
+    border-radius:100px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.5px;
+    color:var(--purple2);
+    margin-bottom:24px;
+    backdrop-filter:blur(10px);
+  }
+  .badge .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--pink);
+    box-shadow:0 0 10px var(--pink);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:.5;transform:scale(.8)}
+  }
+  h1{
+    font-family:'Unbounded',sans-serif;
+    font-weight:800;
+    font-size:clamp(32px,6vw,64px);
+    line-height:1.05;
+    letter-spacing:-1px;
+    margin-bottom:18px;
+  }
+  h1 .grad{
+    background:linear-gradient(135deg,var(--purple2) 0%,var(--pink) 50%,var(--cyan) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .subtitle{
+    font-size:clamp(15px,2vw,18px);
+    color:var(--muted);
+    max-width:600px;
+    margin:0 auto 36px;
+    line-height:1.6;
+  }
+
+  .tools{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    align-items:center;
+    margin-bottom:48px;
+  }
+  .search{position:relative;width:100%;max-width:440px}
+  .search input{
+    width:100%;
+    padding:16px 20px 16px 52px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    color:var(--text);
+    font-size:15px;
+    font-family:inherit;
+    outline:none;
+    transition:.25s;
+  }
+  .search input::placeholder{color:var(--muted)}
+  .search input:focus{
+    border-color:var(--purple);
+    box-shadow:0 0 0 4px rgba(145,70,255,.15);
+  }
+  .search svg{
+    position:absolute;
+    left:18px;top:50%;
+    transform:translateY(-50%);
+    width:20px;height:20px;
+    stroke:var(--muted);
+  }
+  .filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .filter-btn{
+    padding:10px 20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:100px;
+    color:var(--muted);
+    font-size:14px;
+    font-weight:600;
+    font-family:inherit;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .filter-btn:hover{color:var(--text);border-color:var(--purple)}
+  .filter-btn.active{
+    background:linear-gradient(135deg,var(--purple),var(--pink));
+    border-color:transparent;
+    color:#fff;
+    box-shadow:0 6px 20px rgba(145,70,255,.35);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:24px;
+    padding-bottom:80px;
+  }
+  .card{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:28px 24px;
+    text-decoration:none;
+    color:inherit;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s, background .3s;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 50% 0%,rgba(145,70,255,.18),transparent 70%);
+    opacity:0;
+    transition:opacity .3s;
+  }
+  .card:hover{
+    transform:translateY(-8px);
+    background:var(--card-hover);
+    border-color:var(--purple);
+    box-shadow:0 20px 50px rgba(145,70,255,.25);
+  }
+  .card:hover::before{opacity:1}
+
+  .avatar-wrap{position:relative;margin-bottom:18px;z-index:1}
+  .avatar{
+    width:110px;height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid var(--border);
+    background:var(--bg2);
+    transition:.3s;
+    display:block;
+  }
+  .card:hover .avatar{
+    border-color:var(--purple);
+    box-shadow:0 0 30px rgba(145,70,255,.5);
+  }
+  .live-ring{
+    position:absolute;
+    inset:-6px;
+    border-radius:50%;
+    border:2px solid transparent;
+    background:conic-gradient(from 0deg,var(--purple),var(--pink),var(--cyan),var(--purple)) border-box;
+    -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    opacity:0;
+    transition:opacity .3s;
+    animation:spin 4s linear infinite;
+  }
+  .card:hover .live-ring{opacity:1}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .name{
+    font-family:'Unbounded',sans-serif;
+    font-weight:600;
+    font-size:18px;
+    margin-bottom:8px;
+    z-index:1;
+  }
+  .tag{
+    display:inline-block;
+    padding:4px 12px;
+    border-radius:100px;
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:14px;
+    z-index:1;
+  }
+  .tag.justchat{background:rgba(145,70,255,.15);color:var(--purple2)}
+  .tag.game{background:rgba(255,61,129,.12);color:var(--pink)}
+  .tag.var{background:rgba(0,229,255,.12);color:var(--cyan)}
+
+  .desc{
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.5;
+    margin-bottom:18px;
+    z-index:1;
+  }
+  .watch{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 20px;
+    background:linear-gradient(135deg,var(--purple),var(--pink));
+    border-radius:100px;
+    font-size:13px;
+    font-weight:700;
+    color:#fff;
+    transition:.25s;
+    z-index:1;
+  }
+  .card:hover .watch{
+    transform:scale(1.05);
+    box-shadow:0 8px 24px rgba(255,61,129,.4);
+  }
+  .watch svg{width:14px;height:14px;fill:#fff}
+
+  .empty{
+    grid-column:1/-1;
+    text-align:center;
+    padding:60px 20px;
+    color:var(--muted);
+    font-size:16px;
+  }
+
+  footer{
+    text-align:center;
+    padding:40px 0 60px;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+    font-size:13px;
+  }
+  footer .heart{color:var(--pink)}
+
+  @media(max-width:600px){
+    header{padding:44px 0 32px}
+    .grid{grid-template-columns:1fr 1fr;gap:14px}
+    .card{padding:20px 12px;border-radius:18px}
+    .avatar{width:84px;height:84px}
+    .name{font-size:14px}
+    .desc{display:none}
+    .watch{padding:8px 14px;font-size:12px}
+  }
+  @media(max-width:380px){
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="badge"><span class="dot"></span> TWITCH · ИТОГИ 2026</div>
+    <h1>Мои любимые<br><span class="grad">стримеры</span></h1>
+    <p class="subtitle">Восемь каналов, которые сделали мой 2026 год ярче. Нажми на карточку — и ты уже в чате.</p>
+
+    <div class="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Поиск по нику...">
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="justchat">Общение</button>
+        <button class="filter-btn" data-filter="game">Игры</button>
+        <button class="filter-btn" data-filter="var">Разное</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    Сделано с <span class="heart">♥</span> для моей подборки Twitch · 2026
+  </footer>
+</div>
+
+<script>
+  const streamers = [
+    {
+      name: "A_SUSI",
+      url: "https://www.twitch.tv/a_susi",
+      category: "justchat",
+      tagText: "Общение",
+      desc: "Уютный чат и тёплые разговоры — то, что нужно после долгого дня."
+    },
+    {
+      name: "SweetyHoneyBunny",
+      url: "https://www.twitch.tv/sweetyhoneybunny",
+      category: "justchat",
+      tagText: "Общение",
+      desc: "Сладкий ник, живой чат и море позитива в каждом стриме."
+    },
+    {
+      name: "serega_kolis",
+      url: "https://www.twitch.tv/serega_kolis",
+      category: "var",
+      tagText: "Разное",
+      desc: "Свой вайб, свои рубрики и атмосфера, к которой хочется возвращаться."
+    },
+    {
+      name: "kishoku_",
+      url: "https://www.twitch.tv/kishoku_",
+      category: "var",
+      tagText: "Разное",
+      desc: "Загадочный ник и стримы, которые запоминаются надолго."
+    },
+    {
+      name: "IlunaShakes",
+      url: "https://www.twitch.tv/ilunashakes",
+      category: "justchat",
+      tagText: "Общение",
+      desc: "Лёгкие и непринуждённые эфиры с уютной компанией."
+    },
+    {
+      name: "RinaMArain",
+      url: "https://www.twitch.tv/rinamarain",
+      category: "var",
+      tagText: "Разное",
+      desc: "Яркая подача и энергия, которой заряжаешься на весь день."
+    },
+    {
+      name: "Makowkaya",
+      url: "https://www.twitch.tv/makowkaya",
+      category: "justchat",
+      tagText: "Общение",
+      desc: "«Поговорить обо всём» — и это действительно работает."
+    },
+    {
+      name: "ve_ronyca",
+      url: "https://www.twitch.tv/ve_ronyca",
+      category: "var",
+      tagText: "Разное",
+      desc: "Стабильные эфиры и приятная атмосфера каждый раз."
+    }
+  ];
+
+  // Инициалы для SVG-заглушки
+  function initials(name){
+    const clean = name.replace(/[^a-zA-Zа-яА-Я0-9]/g,' ').trim();
+    const parts = clean.split(/\s+/);
+    if(parts.length >= 2) return (parts[0][0]+parts[1][0]).toUpperCase();
+    return clean.slice(0,2).toUpperCase();
+  }
+
+  // Красивая SVG-заглушка (крайний случай)
+  function fallbackAvatar(name){
+    const init = initials(name);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#9146ff"/><stop offset="1" stop-color="#ff3d81"/>
+      </linearGradient></defs>
+      <rect width="220" height="220" fill="url(#g)"/>
+      <text x="50%" y="50%" dy=".35em" text-anchor="middle"
+        font-family="Unbounded,Arial,sans-serif" font-weight="800"
+        font-size="88" fill="#fff">${init}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  // Основной источник аватарки — Cosmit Avatars
+  function avatarPrimary(login){
+    return `https://cosmitavatars.space/avatar/twitch/${encodeURIComponent(login)}`;
+  }
+  // Резервный источник — unavatar.io
+  function avatarBackup(login){
+    return `https://unavatar.io/twitch/${encodeURIComponent(login)}`;
+  }
+
+  const grid = document.getElementById('grid');
+  const searchInput = document.getElementById('searchInput');
+  const filters = document.getElementById('filters');
+  let currentFilter = 'all';
+  let query = '';
+
+  function cardHTML(s){
+    const login = s.url.split('/').pop().toLowerCase();
+    const primary = avatarPrimary(login);
+    const backup  = avatarBackup(login);
+    const svg     = fallbackAvatar(s.name);
+    const tagClass = s.category === 'justchat' ? 'justchat' : s.category === 'game' ? 'game' : 'var';
+
+    return `
+      <a class="card" href="${s.url}" target="_blank" rel="noopener noreferrer"
+         data-name="${s.name.toLowerCase()}" data-category="${s.category}">
+        <div class="avatar-wrap">
+          <div class="live-ring"></div>
+          <img class="avatar"
+               src="${primary}"
+               alt="${s.name}"
+               loading="lazy"
+               data-backup="${backup}"
+               data-svg="${svg}"
+               onerror="if(this.dataset.backup){this.src=this.dataset.backup;this.dataset.backup='';}else{this.onerror=null;this.src=this.dataset.svg;}">
+        </div>
+        <div class="name">${s.name}</div>
+        <span class="tag ${tagClass}">${s.tagText}</span>
+        <p class="desc">${s.desc}</p>
+        <span class="watch">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          Смотреть на Twitch
+        </span>
+      </a>`;
+  }
+
+  function render(){
+    const filtered = streamers.filter(s => {
+      const matchFilter = currentFilter === 'all' || s.category === currentFilter;
+      const matchQuery = s.name.toLowerCase().includes(query);
+      return matchFilter && matchQuery;
+    });
+
+    if(filtered.length === 0){
+      grid.innerHTML = `<div class="empty">😕 Ничего не найдено. Попробуй другой запрос или фильтр.</div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map(cardHTML).join('');
+  }
+
+  searchInput.addEventListener('input', e => {
+    query = e.target.value.trim().toLowerCase();
+    render();
+  });
+
+  filters.addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if(!btn) return;
+    filters.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
